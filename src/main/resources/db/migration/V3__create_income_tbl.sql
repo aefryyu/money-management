@@ -1,0 +1,14 @@
+CREATE TABLE tbl_incomes
+(
+    id          BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name        VARCHAR(255),
+    icon        VARCHAR(255),
+    date        DATE,
+    amount      DECIMAL(10, 2),
+    created_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    category_id BIGINT NOT NULL,
+    profile_id  BIGINT NOT NULL,
+    CONSTRAINT fk_category_income FOREIGN KEY (category_id) REFERENCES tbl_categories (id),
+    CONSTRAINT fk_profile_income FOREIGN KEY (profile_id) REFERENCES tbl_profiles (id)
+);
